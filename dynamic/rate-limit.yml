@@ -1,0 +1,25 @@
+# Applied to every route by the "websecure" entrypoint. Answers 429 above the limit.
+#
+# The limit is per IP address, so the total number of users does not divide it. What sizes it
+# is the largest group of users sharing one address: on race day, the spectators behind the
+# Wi-Fi of the event or behind a mobile operator. The application of a spectator sends about
+# 0.2 request per second (the whole ranking every 10 seconds, the open team every 10 seconds,
+# the event every minute), and about 5 requests when it opens:
+#   - sustained: about 500 spectators behind one address;
+#   - burst: about 60 openings of the application at the same time.
+#
+# The API applies its own limit per address (REQUEST_LIMIT_PER_SECOND in its .env), lower and
+# easier to raise on race day: this one only stops the floods before they reach the API.
+
+http:
+  middlewares:
+    rate-limit:
+      rateLimit:
+        average: 100
+        period: 1s
+        burst: 300
+        sourceCriterion:
+          ipStrategy:
+            # A single IPv6 customer usually owns a whole /64: counting each address separately
+            # would let them escape the limit by changing address
+            ipv6Subnet: 64
