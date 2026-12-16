@@ -1,6 +1,6 @@
-# Le Mans Roller Live — Proxy
+# Le Mans Rollers Live — Proxy
 
-Le reverse proxy Traefik du serveur : le seul point d'entrée sur les ports 80 et 443. `le-mans-roller-live-wrapper` le déploie avec le reste de l'écosystème.
+Le reverse proxy Traefik du serveur : le seul point d'entrée sur les ports 80 et 443. `le-mans-rollers-live-wrapper` le déploie avec le reste de l'écosystème.
 
 Ce dépôt déclare tout ce qui est exposé : les routes, et ce qui leur est commun (HTTPS, certificats Let's Encrypt, options TLS, en-têtes de sécurité et limite de requêtes). Traefik n'a aucun accès à l'API Docker, et les autres dépôts n'ont aucun label Traefik.
 
@@ -18,7 +18,7 @@ Ce dépôt déclare tout ce qui est exposé : les routes, et ce qui leur est com
 # Structure
 
 ```
-le-mans-roller-live-proxy/
+le-mans-rollers-live-proxy/
 ├── docker-compose.yml          ← Traefik
 ├── .env.example                ← réglages de cette machine
 └── dynamic/
@@ -28,11 +28,11 @@ le-mans-roller-live-proxy/
     └── tls.yml                 ← options TLS de toutes les routes
 ```
 
-Seule l'API est exposée, sur `api.le-mans-roller-live.florobart.fr`. L'application est distribuée comme application mobile : elle n'est pas servie par ce serveur.
+Seule l'API est exposée, sur `api.le-mans-rollers-live.florobart.fr`. L'application est distribuée comme application mobile : elle n'est pas servie par ce serveur.
 
 # Mettre en service
 
-Il n'y a rien à lancer depuis ce dépôt : tout passe par `le-mans-roller-live-wrapper`, dont le README décrit la mise en service.
+Il n'y a rien à lancer depuis ce dépôt : tout passe par `le-mans-rollers-live-wrapper`, dont le README décrit la mise en service.
 
 Le réglage de cette machine se trouve dans `env/proxy/.env` du wrapper. `LETSENCRYPT_EMAIL` doit y être rempli.
 
@@ -44,13 +44,13 @@ Compose crée le réseau `traefik-net` avec IPv6. Sans IPv6 sur ce réseau, Dock
 
     ```yaml
     services:
-      le-mans-roller-live-api:
+      le-mans-rollers-live-api:
         networks:
-          - le-mans-roller-live-api-net
+          - le-mans-rollers-live-api-net
 
     networks:
-      le-mans-roller-live-api-net:
-        name: le-mans-roller-live-api-net
+      le-mans-rollers-live-api-net:
+        name: le-mans-rollers-live-api-net
         internal: true
     ```
 
@@ -60,7 +60,7 @@ Compose crée le réseau `traefik-net` avec IPv6. Sans IPv6 sur ce réseau, Dock
     services:
       traefik:
         networks:
-          - le-mans-roller-live-api-net
+          - le-mans-rollers-live-api-net
     ```
 
 3. Dans `dynamic/routes.yml` de ce dépôt, déclarer son routeur et son service. Traefik joint le service par son nom (voir la route de l'API).

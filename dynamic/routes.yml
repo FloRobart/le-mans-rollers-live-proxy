@@ -1,7 +1,7 @@
 # Everything Traefik exposes: a service that is not listed here cannot be reached from outside.
 #
 # Traefik reaches each service by its name, on the network of that service. The
-# docker-compose.override.yml of le-mans-roller-live-wrapper connects Traefik to these networks.
+# docker-compose.override.yml of le-mans-rollers-live-wrapper connects Traefik to these networks.
 #
 # HTTPS, the certificate, the security headers and the rate limit come from the "websecure"
 # entrypoint. A "tls" key must not be added to a router: Traefik would serve its default
@@ -9,17 +9,17 @@
 
 http:
   routers:
-    le-mans-roller-live-api:
-      rule: "Host(`api.le-mans-roller-live.florobart.fr`)"
+    le-mans-rollers-live-api:
+      rule: "Host(`api.le-mans-rollers-live.florobart.fr`)"
       entryPoints:
         - websecure
-      service: le-mans-roller-live-api
+      service: le-mans-rollers-live-api
 
   services:
-    le-mans-roller-live-api:
+    le-mans-rollers-live-api:
       loadBalancer:
         servers:
-          - url: "http://le-mans-roller-live-api:80"
+          - url: "http://le-mans-rollers-live-api:80"
         healthCheck:
           path: /
           interval: 10s
