@@ -15,11 +15,27 @@ http:
         - websecure
       service: le-mans-rollers-live-api
 
+    # Web version of the application
+    le-mans-rollers-live-app:
+      rule: "Host(`app.le-mans-rollers-live.florobart.fr`)"
+      entryPoints:
+        - websecure
+      service: le-mans-rollers-live-app
+
   services:
     le-mans-rollers-live-api:
       loadBalancer:
         servers:
           - url: "http://le-mans-rollers-live-api:80"
+        healthCheck:
+          path: /
+          interval: 10s
+          timeout: 5s
+
+    le-mans-rollers-live-app:
+      loadBalancer:
+        servers:
+          - url: "http://le-mans-rollers-live-app:80"
         healthCheck:
           path: /
           interval: 10s
