@@ -8,6 +8,8 @@ Ce dépôt déclare tout ce qui est exposé : les routes, et ce qui leur est com
 
 # Table des matières
 
+- [Le Mans Rollers Live — Proxy](#le-mans-rollers-live--proxy)
+- [Table des matières](#table-des-matières)
 - [Structure](#structure)
 - [Mettre en service](#mettre-en-service)
 - [Exposer un service](#exposer-un-service)
@@ -28,7 +30,12 @@ le-mans-rollers-live-proxy/
     └── tls.yml                 ← options TLS de toutes les routes
 ```
 
-Seule l'API est exposée, sur `api.le-mans-rollers-live.florobart.fr`. L'application est distribuée comme application mobile : elle n'est pas servie par ce serveur.
+Deux services sont exposés :
+
+| Domaine | Service |
+|---|---|
+| `api.le-mans-rollers-live.florobart.fr` | L'API |
+| `app.le-mans-rollers-live.florobart.fr` | La version web de l'application. La version mobile appelle seulement l'API. |
 
 # Mettre en service
 
